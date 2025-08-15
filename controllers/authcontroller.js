@@ -3,11 +3,7 @@ import bcrypt from "bcrypt";
 import jwt from "jsonwebtoken";
 
 // Get secret from env
-const JWT_SECRET = process.env.JWT_SECRET || "your_jwt_secret";
 const JWT_ACCESS_SECRET = process.env.JWT_ACCESS_SECRET;
-const JWT_REFRESH_SECRET = process.env.JWT_REFRESH_SECRET;
-const ACCESS_TOKEN_EXPIRY = process.env.ACCESS_TOKEN_EXPIRY || "15m";
-const REFRESH_TOKEN_EXPIRY = process.env.REFRESH_TOKEN_EXPIRY || "7d";
 
 
 // Helper: Create tokens
@@ -15,14 +11,8 @@ const generateTokens = (user) => {
     const accessToken = jwt.sign(
         { userId: user.id, email: user.email },
         JWT_ACCESS_SECRET,
-        { expiresIn: ACCESS_TOKEN_EXPIRY }
     );
-    const refreshToken = jwt.sign(
-        { userId: user.id, email: user.email },
-        JWT_REFRESH_SECRET,
-        { expiresIn: REFRESH_TOKEN_EXPIRY }
-    );
-    return { accessToken, refreshToken };
+    return { accessToken };
 };
 
 // REGISTER

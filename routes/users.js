@@ -9,8 +9,9 @@ import {
 import { authenticateToken } from '../middlewares/authMiddleware.js';
 
 const router = express.Router();
-
-router.get('/', authenticateToken, getAllUsers);
+// Apply middleware to all routes in this router
+router.use(authenticateToken);
+router.get('/', getAllUsers);
 router.get('/:id', getUserById);
 router.post('/', createUser);
 router.put('/:id', updateUser);
